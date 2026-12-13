@@ -1,26 +1,51 @@
-# g-helper-aura-studio
+# G-Helper Aura Studio
 
+> [!IMPORTANT]
 > **Fork Notice:** This repository is a custom fork of **[seerge/g-helper](https://github.com/seerge/g-helper)** — the lightweight Armoury Crate alternative for ASUS laptops.  
-> All core laptop controls (performance modes, fan curves, GPU MUX/Eco, battery charge limit, display refresh/overdrive) remain intact, while adding a **60fps Software TUF RGB Lighting Engine**, **7-Color Rainbow Palette Studio**, **Real-Time Screen Ambient Sync & Phone/Browser Sync**, **WASAPI Audio-Reactive Visualizer**, **Homescreen Speed Slider**, and **Fn + F4 Aura Mode Cycling**.
+> All original laptop controls (performance modes, fan curves, GPU MUX/Eco, battery charge limit, display refresh/overdrive) remain intact, while adding a **Software TUF RGB Lighting Engine (70+ modes)**, **7-Color Rainbow Palette Studio**, **Real-Time Screen Ambient Sync & LAN Phone/Tablet Browser Sync**, **WASAPI Audio-Reactive Visualizer**, **Homescreen Speed Slider**, and **Fn + F4 Aura Mode Cycling**.
 
 ---
 
 ## Key Additions in This Fork
 
-- **70+ Unlocked RGB Lighting Modes** for single-zone & multi-zone ASUS TUF keyboards via `TufLightingEngine` (`app/TUF/TufLightingEngine.cs` & `app/TUF/LightingCatalog.cs`).
-- **Real-Time Screen Ambient Sync (`ScreenSyncEngine` + `AmbientSyncForm`)** — Ported from [SyncRGB-Ambient-Light](https://github.com/shantoshdurai/SyncRGB-Ambient-Light) directly into C#: zero-allocation screen capture up to 60 FPS (40 FPS default), **Vibrant (Material-You 18-hue)** & **Average (Full-Screen)** color extraction, black-bar letterboxing crop, saturation/gain/gamma boost, dark cutoff, exponential smoothing, multi-monitor selection, delta filtering, and **volatile EC RAM (`0xB3`)** writes to avoid BIOS NVRAM wear.
-- **Phone / Tablet Browser Ambient Sync (`PhoneSyncServer`)** — Built-in local HTTP + SSE streaming server (port `5000`) allowing any phone or tablet browser on the same Wi-Fi / USB tethering network to mirror your ambient screen color in real time (`Start / Stop` right inside the Ambient Sync Studio).
-- **7-Color Rainbow Palette Studio** (`app/UI/RainbowPaletteForm.cs`) — 8 built-in palettes + a customizable 7-stop flowing water studio with individual color toggles, **Speed (1–10)**, **Direction (Forward / Reverse)**, and **Symmetry (Loop / Mirror)**.
-- **Homescreen Animation Speed Slider** — Adjust RGB animation speed (`1–10`) directly from the main G-Helper window.
-- **WASAPI Audio-Reactive Engine** (`app/Helpers/AudioVisualizer.cs`) — Real-time loopback capture supporting 32-bit float & Realtek 24-bit PCM; stays **completely black/off when silent**.
-- **Fn + F4 Aura Hotkey Fix** (`app/Input/InputDispatcher.cs`) — Properly intercepts `Fn + F4` with debouncing to cycle through RGB modes with an on-screen toast instead of opening the Windows screenshot tool.
-- **Vector OSD Toast Overlay** (`app/Helpers/ToastForm.cs`) — Custom GDI+ glowing badges & vector icons positioned cleanly above the taskbar.
+| Feature | Description |
+| :--- | :--- |
+| **Software TUF RGB Engine (70+ Modes)** | Unlocks 70+ Native, Moving, Reactive, Special, Audio, Smart, and Curated Theme lighting modes via smooth software streaming |
+| **7-Color Rainbow Palette Studio** | 8 built-in palettes + customizable 7-stop flowing gradient with per-color toggles, speed, direction (`Forward`/`Reverse`), and mirror symmetry |
+| **Real-Time Screen Ambient Sync** | Extracts dominant **Vibrant (Material-You 18-hue)** or **Average** screen colors up to 60 FPS with white-scene preservation, black-bar cropping, and safe **volatile EC RAM (`0xB3`)** streaming |
+| **Phone / Browser Ambient Sync** | Built-in local HTTP + SSE server streaming your PC's live ambient color over Wi-Fi or USB tethering to turn any phone/tablet browser into a synchronized backlight |
+| **WASAPI Audio Visualizer** | Captures Windows playback audio (32-bit float & Realtek 24-bit PCM) for Music, Frequency, Sparkle, Ripple & Sound Control modes *(black when silent)* |
+| **Black-When-Idle Reactive & Fluid Water Ripple** | Key/mouse reactive modes & WPM Heat Map stay completely dark until input; **Water Ripple** glows continuously with undulating ambient water waves and crests on typing |
+| **Homescreen Animation Speed Slider** | Adjust animation speed (`1–10`) directly from the **Laptop Keyboard** panel on the main window |
+| **Fn + F4 Aura Cycling & OSD Toast** | Intercepts `Fn + F4` with debouncing to cycle RGB modes and show a custom vector icon toast above the taskbar instead of opening the screenshot tool |
+
+---
+
+## Core Features (From Upstream)
+
+1. **Performance Modes:** Silent, Balanced, and Turbo
+2. **GPU Modes:** Eco, Standard, Ultimate, and Optimized
+3. **Fan Curves & Power Limits:** Custom CPU/GPU fan curve editor and TDP/SPL sliders
+4. **Battery Care:** Custom battery charge limit (`60%–100%`)
+5. **Display Controls:** Refresh rate switching and panel overdrive toggle
+6. **Hotkeys & Fn-Lock:** Full ASUS ACPI hotkey support
+7. **Live Telemetry:** CPU/GPU temperature, fan RPM, and battery power monitoring
+
+---
+
+## Keybindings
+
+- `Fn + F4` — Cycle Aura RGB modes *(fixed & debounced)*
+- `Fn + F5` — Cycle performance modes *(Silent / Balanced / Turbo)*
+- `Fn + Up / Down` — Adjust keyboard backlight brightness
+- `Fn + C` / `Fn + Esc` — Toggle Fn-Lock
+- `Ctrl + Shift + F12` — Open / toggle G-Helper window
 
 ---
 
 ## Rainbow Palettes & 7-Color Studio
 
-Used by **Rainbow**, **Rainbow Wave**, and **Spiral Rainbow** modes (configurable in the **Rainbow Palette Studio** UI):
+Used by **Rainbow**, **Rainbow Wave**, and **Spiral Rainbow** modes (click **Color** in the **Laptop Keyboard** panel to open **Rainbow Palette Studio**):
 
 | ID | Palette Name | Color Preview | Description |
 | :-: | :--- | :---: | :--- |
@@ -164,12 +189,35 @@ Used by **Rainbow**, **Rainbow Wave**, and **Spiral Rainbow** modes (configurabl
 
 ---
 
+## Requirements
+
+- **OS:** Windows 10 / 11 (x64)
+- **Hardware:** ASUS laptop (TUF Gaming / Dash series for the software RGB engine; turn **Windows Dynamic Lighting** OFF so G-Helper controls your keyboard directly)
+- **Driver:** ASUS System Control Interface v3 (from ASUS / Armoury Crate)
+- **Runtime:** None required for the standalone `GHelper.exe` release *(*.NET 10 SDK* required only if building from source)*
+
+---
+
+## Installation
+
+1. Go to the [Releases](../../releases) page.
+2. Download the latest **`GHelper.exe`** *(portable single-file)* or **`GHelper.zip`**.
+3. Verify the file hash against **`SHA256SUMS.txt`** if desired, extract *(if `.zip`)*, and run **`GHelper.exe`**.
+
+---
+
 ## Building From Source
 
 Requires **.NET 10 SDK** (`net10.0-windows`):
 
 ```powershell
-# Standard framework-dependent build
+git clone https://github.com/Vishnu-tppr/g-helper-aura-studio.git
+cd g-helper-aura-studio
+
+# Standard Release build
+dotnet build app\GHelper.sln -c Release
+
+# Framework-dependent publish
 dotnet publish app\GHelper.csproj -c Release -r win-x64 --no-self-contained
 
 # Self-contained single-file portable .exe
@@ -182,3 +230,10 @@ dotnet publish app\GHelper.csproj -c Release -r win-x64 --self-contained true -p
 
 - **Original Project:** [seerge/g-helper](https://github.com/seerge/g-helper) — Lightweight Armoury Crate alternative for ASUS laptops.
 - **License:** [GNU General Public License v3.0](LICENSE)
+
+---
+
+## ⚠️ Disclaimer
+
+> [!WARNING]
+> "Asus", "ROG", "TUF" and "Armoury Crate" are trademarks of AsusTek Computer, Inc. This software is provided "as is" without warranty. Misuse could cause system instability.
